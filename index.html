@@ -264,7 +264,36 @@ document.getElementById('chatForm').addEventListener('submit', async e => {
     );
 
     const data = await response.json();
-    loading.textContent = response.ok
+    
+if (!response.ok) {
+  loading.textContent =
+    'Error: ' + (data.error || 'AI request failed.');
+} else {
+  loading.replaceChildren();
+
+  const answerText = document.createElement('div');
+  answerText.textContent = data.answer || 'No answer received.';
+  loading.appendChild(answerText);
+
+  if (Array.isArray(data.sources) && data.sources.length) {
+    const heading = document.createElement('p');
+    heading.textContent = 'Sources:';
+    loading.appendChild(heading);
+
+    data.sources.forEach(source => {
+      if (!source.uri || !source.title) return;
+
+      const link = document.createElement('a');
+      link.href = source.uri;
+      link.textContent = source.title;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      loading.appendChild(link);
+      loading.appendChild(document.createElement('br'));
+    });
+  }
+}
+
       ? data.answer
       : 'Error: ' + (data.error || 'AI request failed.');
 
