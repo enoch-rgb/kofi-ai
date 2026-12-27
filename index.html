@@ -230,7 +230,8 @@ function localCommand(q) {
   return null;
 }
 
-document.getElementById('chatForm').addEventListener('submit',async e=>{
+
+document.getElementById('chatForm').addEventListener('submit', async e => {
   e.preventDefault();
 
   const input = document.getElementById('message');
@@ -238,18 +239,43 @@ document.getElementById('chatForm').addEventListener('submit',async e=>{
   if (!q) return;
 
   input.value = '';
-  addMessage('user',q);
+  addMessage('user', q);
 
   const answer = localCommand(q);
 
   if (answer) {
-    addMessage('kofi',answer);
-  } else {
-    addMessage('kofi',
-      'I have received your instruction. My AI brain and agent connections are not connected yet. We will activate them in the next stages.'
-    );
+    addMessage('kofi', answer);
+    return;
   }
+
+  const loading = document.createElement('div');
+  loading.className = 'message kofi';
+  loading.textContent = 'KOFI is thinking...';
+  chat.appendChild(loading);
+
+  try {
+    const response = await fetch(
+      'https://kofi-ai.enochdoep3.workers.dev/',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: q })
+      }
+    );
+
+    const data = await response.json();
+    loading.textContent = response.ok
+      ? data.answer
+      : 'Error: ' + (data.error || 'AI request failed.');
+
+  } catch (error) {
+    loading.textContent =
+      'Connection problem. Please try again.';
+  }
+
+  chat.scrollTop = chat.scrollHeight;
 });
+
 
 function saveNote() {
   const input = document.getElementById('note');
