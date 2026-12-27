@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080b12">
 <title>KOFI AI — Personal Intelligence</title>
+
 <style>
 :root {
   --bg:#080b12;
@@ -15,7 +16,9 @@
   --muted:#929bad;
   --line:#273044;
 }
+
 * { box-sizing:border-box; }
+
 body {
   margin:0;
   background:var(--bg);
@@ -23,6 +26,7 @@ body {
   font-family:Arial,sans-serif;
   min-height:100vh;
 }
+
 header {
   height:70px;
   border-bottom:1px solid var(--line);
@@ -31,22 +35,30 @@ header {
   justify-content:space-between;
   padding:0 22px;
 }
+
 .logo {
   font-size:25px;
   font-weight:800;
   letter-spacing:5px;
   color:var(--gold);
 }
+
 .status {
   color:#72d6a0;
   font-size:12px;
 }
+
 main {
   max-width:900px;
   margin:auto;
   padding:35px 18px;
 }
-.hero { text-align:center; margin:20px 0 30px; }
+
+.hero {
+  text-align:center;
+  margin:20px 0 30px;
+}
+
 .orb {
   width:105px;
   height:105px;
@@ -59,8 +71,11 @@ main {
   color:var(--gold);
   box-shadow:0 0 35px #d8b56a33;
 }
+
 h1 { letter-spacing:5px; margin:18px 0 8px; }
+
 .sub { color:var(--muted); font-size:13px; }
+
 .panel {
   background:var(--panel);
   border:1px solid var(--line);
@@ -68,6 +83,7 @@ h1 { letter-spacing:5px; margin:18px 0 8px; }
   padding:18px;
   margin-bottom:17px;
 }
+
 #chat {
   min-height:230px;
   max-height:420px;
@@ -76,6 +92,7 @@ h1 { letter-spacing:5px; margin:18px 0 8px; }
   flex-direction:column;
   gap:12px;
 }
+
 .message {
   padding:13px 15px;
   border-radius:13px;
@@ -83,13 +100,29 @@ h1 { letter-spacing:5px; margin:18px 0 8px; }
   white-space:pre-wrap;
   overflow-wrap:anywhere;
 }
-.kofi { background:#1a2637; align-self:flex-start; max-width:90%; }
-.user { background:#453b29; align-self:flex-end; max-width:90%; }
-form { display:flex; gap:9px; }
+
+.kofi {
+  background:#1a2637;
+  align-self:flex-start;
+  max-width:90%;
+}
+
+.user {
+  background:#453b29;
+  align-self:flex-end;
+  max-width:90%;
+}
+
+form {
+  display:flex;
+  gap:9px;
+}
+
 input,button {
   font-size:15px;
   border-radius:10px;
 }
+
 input {
   background:#080d17;
   color:white;
@@ -98,6 +131,7 @@ input {
   min-width:0;
   flex:1;
 }
+
 button {
   background:var(--gold);
   color:#111;
@@ -106,20 +140,68 @@ button {
   font-weight:bold;
   cursor:pointer;
 }
+
+button:disabled {
+  opacity:.5;
+  cursor:wait;
+}
+
 button.secondary {
   background:#1a2637;
   color:white;
   border:1px solid var(--line);
 }
+
 .tools {
   display:grid;
   grid-template-columns:repeat(2,1fr);
   gap:10px;
 }
+
 .tools button { width:100%; }
-h3 { font-size:14px; color:var(--gold); }
-.small { font-size:12px; color:var(--muted); line-height:1.6; }
-#result { color:var(--muted); font-size:13px; margin-top:12px; }
+
+h3 {
+  font-size:14px;
+  color:var(--gold);
+}
+
+.small {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.source-list {
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px solid var(--line);
+}
+
+.source-list a {
+  display:block;
+  color:var(--gold);
+  margin:7px 0;
+  overflow-wrap:anywhere;
+}
+
+.search-suggestions {
+  margin-top:12px;
+  padding:10px;
+  background:#080d17;
+  border-radius:8px;
+  overflow-wrap:anywhere;
+}
+
+.search-suggestions a {
+  color:var(--gold);
+}
+
+#result {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:12px;
+}
+
 @media(max-width:500px) {
   header { padding:0 14px; }
   main { padding:20px 12px; }
@@ -128,6 +210,7 @@ h3 { font-size:14px; color:var(--gold); }
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -136,80 +219,109 @@ h3 { font-size:14px; color:var(--gold); }
 </header>
 
 <main>
-  <section class="hero">
-    <div class="orb">K</div>
-    <h1>KOFI AI</h1>
-    <div class="sub">YOUR PERSONAL INTELLIGENCE</div>
-    <p class="small">Think. Learn. Plan. Execute.</p>
-  </section>
 
-  <section class="panel">
-    <h3>CONVERSATION</h3>
-    <div id="chat">
-      <div class="message kofi">
-        Hello! I am KOFI, your personal AI assistant.
-        My control centre is ready. What would you like me to do?
-      </div>
+<section class="hero">
+  <div class="orb">K</div>
+  <h1>KOFI AI</h1>
+  <div class="sub">YOUR PERSONAL INTELLIGENCE</div>
+  <p class="small">Think. Learn. Plan. Execute.</p>
+</section>
+
+<section class="panel">
+  <h3>CONVERSATION</h3>
+
+  <div id="chat">
+    <div class="message kofi">
+      Hello! I am KOFI, your personal AI assistant.
+      I am ready to help you research, learn and plan.
+      What would you like me to do?
     </div>
-    <form id="chatForm">
-      <input id="message" placeholder="Talk to KOFI..." autocomplete="off">
-      <button type="submit">SEND</button>
-    </form>
-    <div id="result"></div>
-  </section>
+  </div>
 
-  <section class="panel">
-    <h3>QUICK COMMANDS</h3>
-    <div class="tools">
-      <button class="secondary" onclick="openSite('https://google.com')">Google</button>
-      <button class="secondary" onclick="openSite('https://youtube.com')">YouTube</button>
-      <button class="secondary" onclick="openSite('https://wikipedia.org')">Wikipedia</button>
-      <button class="secondary" onclick="openSite('https://github.com')">GitHub</button>
-    </div>
-  </section>
+  <form id="chatForm">
+    <input
+      id="message"
+      placeholder="Talk to KOFI..."
+      autocomplete="off"
+      required
+    >
+    <button id="sendButton" type="submit">SEND</button>
+  </form>
 
-  <section class="panel">
-    <h3>AGENT CONTROL CENTRE</h3>
-    <p class="small">
-      Browser automation, app connections, AI planning and task execution
-      will be connected in the next stages.
-    </p>
-    <p class="small">Sensitive actions will require your approval.</p>
-    <div id="agentStatus" class="small">Agent: Waiting for instructions</div>
-  </section>
+  <div id="result"></div>
+</section>
 
-  <section class="panel">
-    <h3>PERSONAL MEMORY</h3>
-    <input id="note" placeholder="Save a note for KOFI">
-    <button onclick="saveNote()" style="margin-top:10px">SAVE NOTE</button>
-    <div id="notes" class="small"></div>
-  </section>
+<section class="panel">
+  <h3>QUICK COMMANDS</h3>
+  <div class="tools">
+    <button class="secondary"
+      onclick="openSite('https://google.com')">Google</button>
+    <button class="secondary"
+      onclick="openSite('https://youtube.com')">YouTube</button>
+    <button class="secondary"
+      onclick="openSite('https://wikipedia.org')">Wikipedia</button>
+    <button class="secondary"
+      onclick="openSite('https://github.com')">GitHub</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h3>AGENT CONTROL CENTRE</h3>
+  <p class="small">
+    Browser automation, app connections, AI planning and
+    task execution will be added in the next stages.
+  </p>
+  <p class="small">
+    Sensitive actions will require your approval.
+  </p>
+  <div id="agentStatus" class="small">
+    Agent: Waiting for instructions
+  </div>
+</section>
+
+<section class="panel">
+  <h3>PERSONAL MEMORY</h3>
+  <input id="note" placeholder="Save a note for KOFI">
+  <button onclick="saveNote()" style="margin-top:10px">
+    SAVE NOTE
+  </button>
+  <div id="notes" class="small"></div>
+</section>
+
 </main>
 
 <script>
-const chat = document.getElementById('chat');
+const WORKER_URL =
+  'https://kofi-ai.enochdoep3.workers.dev/';
 
-function addMessage(type,text) {
+const chat = document.getElementById('chat');
+const input = document.getElementById('message');
+const sendButton = document.getElementById('sendButton');
+
+function addMessage(type, text) {
   const div = document.createElement('div');
   div.className = 'message ' + type;
   div.textContent = text;
   chat.appendChild(div);
   chat.scrollTop = chat.scrollHeight;
+  return div;
 }
 
 function openSite(url) {
-  window.open(url,'_blank','noopener');
+  window.open(url, '_blank', 'noopener');
 }
 
 function localCommand(q) {
   const s = q.toLowerCase();
 
   if (s.includes('time')) {
-    return 'The current time is ' + new Date().toLocaleTimeString();
+    return 'The current time is ' +
+      new Date().toLocaleTimeString();
   }
 
   if (s.includes('date')) {
-    return 'Today is ' + new Date().toLocaleDateString();
+    return 'Today is ' +
+      new Date().toLocaleDateString();
   }
 
   if (s.includes('open google')) {
@@ -222,110 +334,149 @@ function localCommand(q) {
     return 'Opening YouTube.';
   }
 
-  if (s.startsWith('search ')) {
-    openSite('https://www.google.com/search?q=' + encodeURIComponent(q.slice(7)));
-    return 'Opening your search.';
-  }
-
   return null;
 }
 
-
-document.getElementById('chatForm').addEventListener('submit', async e => {
+document.getElementById('chatForm')
+.addEventListener('submit', async function(e) {
   e.preventDefault();
 
-  const input = document.getElementById('message');
   const q = input.value.trim();
-  if (!q) return;
+
+  if (!q || sendButton.disabled) return;
 
   input.value = '';
+
+  // Display the user's message immediately.
   addMessage('user', q);
 
-  const answer = localCommand(q);
+  const localAnswer = localCommand(q);
 
-  if (answer) {
-    addMessage('kofi', answer);
+  if (localAnswer) {
+    addMessage('kofi', localAnswer);
     return;
   }
 
-  const loading = document.createElement('div');
-  loading.className = 'message kofi';
-  loading.textContent = 'KOFI is thinking...';
-  chat.appendChild(loading);
+  // Show a visible loading message.
+  const loading = addMessage('kofi', 'KOFI is thinking...');
+
+  sendButton.disabled = true;
+  document.getElementById('result').textContent =
+    'Connecting to KOFI AI...';
 
   try {
-    const response = await fetch(
-      'https://kofi-ai.enochdoep3.workers.dev/',
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: q })
-      }
-    );
+    const response = await fetch(WORKER_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        message: q
+      })
+    });
 
     const data = await response.json();
-    
-if (!response.ok) {
-  loading.textContent =
-    'Error: ' + (data.error || 'AI request failed.');
-} else {
-  loading.replaceChildren();
 
-  const answerText = document.createElement('div');
-  answerText.textContent = data.answer || 'No answer received.';
-  loading.appendChild(answerText);
+    if (!response.ok) {
+      throw new Error(
+        data.error || 'AI request failed. Status: ' +
+        response.status
+      );
+    }
 
-  if (Array.isArray(data.sources) && data.sources.length) {
-    const heading = document.createElement('p');
-    heading.textContent = 'Sources:';
-    loading.appendChild(heading);
+    // Display KOFI's answer safely as plain text.
+    loading.textContent = data.answer ||
+      'KOFI did not return an answer.';
 
-    data.sources.forEach(source => {
-      if (!source.uri || !source.title) return;
+    // Display source links from Google Search grounding.
+    if (Array.isArray(data.sources) &&
+        data.sources.length > 0) {
 
-      const link = document.createElement('a');
-      link.href = source.uri;
-      link.textContent = source.title;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      loading.appendChild(link);
-      loading.appendChild(document.createElement('br'));
-    });
-  }
-}
+      const sourceBox = document.createElement('div');
+      sourceBox.className = 'source-list';
 
-      ? data.answer
-      : 'Error: ' + (data.error || 'AI request failed.');
+      const heading = document.createElement('strong');
+      heading.textContent = 'Sources:';
+      sourceBox.appendChild(heading);
+
+      data.sources.forEach(source => {
+        if (!source.uri) return;
+
+        const link = document.createElement('a');
+        link.href = source.uri;
+        link.textContent = source.title || source.uri;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+
+        sourceBox.appendChild(link);
+      });
+
+      loading.appendChild(sourceBox);
+    }
+
+    // Display Google's supplied search suggestions HTML.
+    if (data.searchSuggestions) {
+      const suggestionBox = document.createElement('div');
+      suggestionBox.className = 'search-suggestions';
+
+      suggestionBox.innerHTML = data.searchSuggestions;
+
+      loading.appendChild(suggestionBox);
+    }
+
+    document.getElementById('result').textContent =
+      'KOFI is online.';
 
   } catch (error) {
     loading.textContent =
-      'Connection problem. Please try again.';
-  }
+      'Sorry, KOFI could not complete that request: ' +
+      error.message;
 
-  chat.scrollTop = chat.scrollHeight;
+    document.getElementById('result').textContent =
+      'Connection or AI error. Please try again.';
+  } finally {
+    sendButton.disabled = false;
+    chat.scrollTop = chat.scrollHeight;
+    input.focus();
+  }
 });
 
-
 function saveNote() {
-  const input = document.getElementById('note');
-  const value = input.value.trim();
+  const noteInput = document.getElementById('note');
+  const value = noteInput.value.trim();
+
   if (!value) return;
 
-  const notes = JSON.parse(localStorage.getItem('kofiNotes') || '[]');
+  const notes = JSON.parse(
+    localStorage.getItem('kofiNotes') || '[]'
+  );
+
   notes.push(value);
-  localStorage.setItem('kofiNotes',JSON.stringify(notes));
-  input.value = '';
+
+  localStorage.setItem(
+    'kofiNotes',
+    JSON.stringify(notes)
+  );
+
+  noteInput.value = '';
   showNotes();
 }
 
 function showNotes() {
-  const notes = JSON.parse(localStorage.getItem('kofiNotes') || '[]');
+  const notes = JSON.parse(
+    localStorage.getItem('kofiNotes') || '[]'
+  );
+
   document.getElementById('notes').textContent =
-    notes.map((n,i)=>(i+1)+'. '+n).join('\n') || 'No saved notes yet.';
+    notes.map((n, i) => (i + 1) + '. ' + n)
+      .join('\n') || 'No saved notes yet.';
 }
 
 showNotes();
 </script>
+
 </body>
 </html>
+
+
 
