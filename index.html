@@ -1,1 +1,276 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b12">
+<title>KOFI AI — Personal Intelligence</title>
+<style>
+:root {
+  --bg:#080b12;
+  --panel:#101725;
+  --gold:#d8b56a;
+  --text:#f4f5f8;
+  --muted:#929bad;
+  --line:#273044;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+header {
+  height:70px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 22px;
+}
+.logo {
+  font-size:25px;
+  font-weight:800;
+  letter-spacing:5px;
+  color:var(--gold);
+}
+.status {
+  color:#72d6a0;
+  font-size:12px;
+}
+main {
+  max-width:900px;
+  margin:auto;
+  padding:35px 18px;
+}
+.hero { text-align:center; margin:20px 0 30px; }
+.orb {
+  width:105px;
+  height:105px;
+  border:2px solid var(--gold);
+  border-radius:50%;
+  margin:auto;
+  display:grid;
+  place-items:center;
+  font-size:40px;
+  color:var(--gold);
+  box-shadow:0 0 35px #d8b56a33;
+}
+h1 { letter-spacing:5px; margin:18px 0 8px; }
+.sub { color:var(--muted); font-size:13px; }
+.panel {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:18px;
+  margin-bottom:17px;
+}
+#chat {
+  min-height:230px;
+  max-height:420px;
+  overflow:auto;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.message {
+  padding:13px 15px;
+  border-radius:13px;
+  line-height:1.5;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.kofi { background:#1a2637; align-self:flex-start; max-width:90%; }
+.user { background:#453b29; align-self:flex-end; max-width:90%; }
+form { display:flex; gap:9px; }
+input,button {
+  font-size:15px;
+  border-radius:10px;
+}
+input {
+  background:#080d17;
+  color:white;
+  border:1px solid var(--line);
+  padding:14px;
+  min-width:0;
+  flex:1;
+}
+button {
+  background:var(--gold);
+  color:#111;
+  border:0;
+  padding:13px 17px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button.secondary {
+  background:#1a2637;
+  color:white;
+  border:1px solid var(--line);
+}
+.tools {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+.tools button { width:100%; }
+h3 { font-size:14px; color:var(--gold); }
+.small { font-size:12px; color:var(--muted); line-height:1.6; }
+#result { color:var(--muted); font-size:13px; margin-top:12px; }
+@media(max-width:500px) {
+  header { padding:0 14px; }
+  main { padding:20px 12px; }
+  form { flex-wrap:wrap; }
+  form button { flex:1; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">KOFI</div>
+  <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="orb">K</div>
+    <h1>KOFI AI</h1>
+    <div class="sub">YOUR PERSONAL INTELLIGENCE</div>
+    <p class="small">Think. Learn. Plan. Execute.</p>
+  </section>
+
+  <section class="panel">
+    <h3>CONVERSATION</h3>
+    <div id="chat">
+      <div class="message kofi">
+        Hello! I am KOFI, your personal AI assistant.
+        My control centre is ready. What would you like me to do?
+      </div>
+    </div>
+    <form id="chatForm">
+      <input id="message" placeholder="Talk to KOFI..." autocomplete="off">
+      <button type="submit">SEND</button>
+    </form>
+    <div id="result"></div>
+  </section>
+
+  <section class="panel">
+    <h3>QUICK COMMANDS</h3>
+    <div class="tools">
+      <button class="secondary" onclick="openSite('https://google.com')">Google</button>
+      <button class="secondary" onclick="openSite('https://youtube.com')">YouTube</button>
+      <button class="secondary" onclick="openSite('https://wikipedia.org')">Wikipedia</button>
+      <button class="secondary" onclick="openSite('https://github.com')">GitHub</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3>AGENT CONTROL CENTRE</h3>
+    <p class="small">
+      Browser automation, app connections, AI planning and task execution
+      will be connected in the next stages.
+    </p>
+    <p class="small">Sensitive actions will require your approval.</p>
+    <div id="agentStatus" class="small">Agent: Waiting for instructions</div>
+  </section>
+
+  <section class="panel">
+    <h3>PERSONAL MEMORY</h3>
+    <input id="note" placeholder="Save a note for KOFI">
+    <button onclick="saveNote()" style="margin-top:10px">SAVE NOTE</button>
+    <div id="notes" class="small"></div>
+  </section>
+</main>
+
+<script>
+const chat = document.getElementById('chat');
+
+function addMessage(type,text) {
+  const div = document.createElement('div');
+  div.className = 'message ' + type;
+  div.textContent = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function openSite(url) {
+  window.open(url,'_blank','noopener');
+}
+
+function localCommand(q) {
+  const s = q.toLowerCase();
+
+  if (s.includes('time')) {
+    return 'The current time is ' + new Date().toLocaleTimeString();
+  }
+
+  if (s.includes('date')) {
+    return 'Today is ' + new Date().toLocaleDateString();
+  }
+
+  if (s.includes('open google')) {
+    openSite('https://google.com');
+    return 'Opening Google.';
+  }
+
+  if (s.includes('open youtube')) {
+    openSite('https://youtube.com');
+    return 'Opening YouTube.';
+  }
+
+  if (s.startsWith('search ')) {
+    openSite('https://www.google.com/search?q=' + encodeURIComponent(q.slice(7)));
+    return 'Opening your search.';
+  }
+
+  return null;
+}
+
+document.getElementById('chatForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+
+  const input = document.getElementById('message');
+  const q = input.value.trim();
+  if (!q) return;
+
+  input.value = '';
+  addMessage('user',q);
+
+  const answer = localCommand(q);
+
+  if (answer) {
+    addMessage('kofi',answer);
+  } else {
+    addMessage('kofi',
+      'I have received your instruction. My AI brain and agent connections are not connected yet. We will activate them in the next stages.'
+    );
+  }
+});
+
+function saveNote() {
+  const input = document.getElementById('note');
+  const value = input.value.trim();
+  if (!value) return;
+
+  const notes = JSON.parse(localStorage.getItem('kofiNotes') || '[]');
+  notes.push(value);
+  localStorage.setItem('kofiNotes',JSON.stringify(notes));
+  input.value = '';
+  showNotes();
+}
+
+function showNotes() {
+  const notes = JSON.parse(localStorage.getItem('kofiNotes') || '[]');
+  document.getElementById('notes').textContent =
+    notes.map((n,i)=>(i+1)+'. '+n).join('\n') || 'No saved notes yet.';
+}
+
+showNotes();
+</script>
+</body>
+</html>
+
